@@ -1,3 +1,4 @@
-data/generated/
+data/generated/*
+!data/generated/k7_fit0.5_sn0.5_cn0.5_seed1.json
 __pycache__/
 *.zip
