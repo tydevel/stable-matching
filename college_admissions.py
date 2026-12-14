@@ -111,7 +111,7 @@ if __name__ == '__main__':
     with open(path) as f:
         d = json.load(f)
 
-    # The dataset stores lists; Cody-style code takes dicts keyed by id
+    
     student_prefs = dict(enumerate(d["student_prefs"]))
     college_prefs = dict(enumerate(d["college_prefs"]))
     capacity = d["capacity"]
