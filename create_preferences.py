@@ -8,7 +8,7 @@ Students:
     each student ranks their top k colleges by utility (the rest are unacceptable)
 
 Colleges:
-    each college ranks ONLY the students who applied to it, by
+    each college ranks only the students who applied to it, by
     score[c][s] = quality[s] + college_noise * Normal(0, 1)
 
 fit = 0 means every student chases the most selective schools; fit > 0 spreads

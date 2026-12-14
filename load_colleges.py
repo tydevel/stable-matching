@@ -21,13 +21,12 @@ import pandas as pd
 
 def load_colleges(adm_path, hd_path, states=None, scale=100, top=100, min_applicants=1000,
                   exclude_path=None):
-    # IPEDS files are often saved in latin-1 encoding, not utf-8
+    
     adm = pd.read_csv(adm_path, encoding="latin-1")
     hd = pd.read_csv(hd_path, encoding="latin-1")
 
-    # IPEDS column names are upper case; make sure they are, just in case
-    # and strip the invisible "byte order mark" some files start with,
-    # which otherwise turns UNITID into "ï»¿UNITID"
+    
+    
     for df_ in (adm, hd):
         df_.columns = (df_.columns.str.replace("ï»¿", "", regex=False)
                        .str.replace("\ufeff", "", regex=False)
@@ -44,7 +43,7 @@ def load_colleges(adm_path, hd_path, states=None, scale=100, top=100, min_applic
         "APPLCN": "applicants", "ADMSSN": "admits", "ENRLT": "enrolled",
     })
 
-    # Some cells are blank or contain codes like "." -> make them NaN, then drop
+    
     for col in ["applicants", "admits", "enrolled"]:
         df[col] = pd.to_numeric(df[col], errors="coerce")
     df = df.dropna(subset=["applicants", "admits", "enrolled"])
