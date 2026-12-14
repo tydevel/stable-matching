@@ -7,7 +7,7 @@ Output: data/clean/colleges.csv with columns
         admit_rate, prestige, capacity
 
 Examples:
-    # 100 most selective 4-year schools with at least 1,000 applicants
+    # 100 most selective 4-year schools with at least 3,000 applicants
     python load_colleges.py --adm data/raw/adm2024.csv --hd data/raw/hd2024.csv --top 100
 
     # or a regional set instead
@@ -88,7 +88,7 @@ if __name__ == "__main__":
     p.add_argument("--states", default="", help="comma list, e.g. NE,IA,KS")
     p.add_argument("--scale", type=float, default=100, help="divide enrollment by this")
     p.add_argument("--top", type=int, default=100, help="keep N most selective (0 = all)")
-    p.add_argument("--min_applicants", type=int, default=1000)
+    p.add_argument("--min_applicants", type=int, default=3000)
     p.add_argument("--exclude", default="data/exclude.csv",
                    help="CSV of UNITIDs to drop ('' to skip)")
     p.add_argument("--out", default="data/clean/colleges.csv")
