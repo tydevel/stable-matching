@@ -23,14 +23,14 @@ def collegeAdmissions(student_prefs, college_prefs, capacity):
    
 
     free_students = list(student_prefs)
-    current_match = {c: [] for c in college_prefs}       # CHANGE 1: a list per college
+    current_match = {c: [] for c in college_prefs}       # Change 1: a list per college
     next_proposal_idx = {s: 0 for s in student_prefs}
     proposals = 0
 
     while free_students:
         student = free_students.pop()
 
-        # CHANGE 2: out of colleges -> student stays unmatched
+        # Change 2: out of colleges -> student stays unmatched
         if next_proposal_idx[student] >= len(student_prefs[student]):
             continue
 
@@ -38,7 +38,7 @@ def collegeAdmissions(student_prefs, college_prefs, capacity):
         next_proposal_idx[student] += 1
         proposals += 1
 
-        # CHANGE 3: college did not rank this student -> reject
+        # Change 3: college did not rank this student -> reject
         if student not in college_ranking[college] or capacity[college] == 0:
             free_students.append(student)
             continue
@@ -48,7 +48,7 @@ def collegeAdmissions(student_prefs, college_prefs, capacity):
             # Open seat: hold the student
             held.append(student)
         else:
-            # CHANGE 4: compare to the college's worst held student (largest rank)
+            # Change 4: compare to the college's worst held student (largest rank)
             worst = max(held, key=lambda s: college_ranking[college][s])
             if college_ranking[college][student] < college_ranking[college][worst]:
                 held.remove(worst)
@@ -65,8 +65,8 @@ def collegeAdmissions(student_prefs, college_prefs, capacity):
 def count_blocking_pairs(student_prefs, college_prefs, capacity, matching):
     """
     Stability checker. A pair (s, c) blocks the matching if:
-      - s ranked c above its current college (or s is unmatched and ranked c), AND
-      - c ranked s, AND
+      - s ranked c above its current college (or s is unmatched and ranked c), and
+      - c ranked s, and
       - c has an open seat, or c prefers s to its worst current student.
     Returns the number of blocking pairs (0 = stable).
     """
