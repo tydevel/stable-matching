@@ -1,5 +1,4 @@
 """
-Step 3: Turn the raw IPEDS files into a clean table of colleges.
 
 Input:  data/raw/adm20XX.csv  (IPEDS Admissions file)
         data/raw/hd20XX.csv   (IPEDS Directory file: names, states)

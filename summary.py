@@ -1,5 +1,5 @@
 """
-Step 8: Print the summary-statistics table for the Datasets section,
+Print the summary-statistics table for the Datasets section,
 plus sanity checks.
 
 Example:

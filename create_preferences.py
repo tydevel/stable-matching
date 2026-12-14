@@ -1,5 +1,4 @@
 """
-Steps 4-7: Simulate students and both sides' rankings, then save to JSON.
 
 Students:
     quality[s] ~ Normal(0, 1)
@@ -37,10 +36,10 @@ def generate(colleges, k=7, ratio=1.1, fit=0.5, student_noise=0.5, college_noise
     n = int(round(ratio * capacity.sum()))  # a bit more students than seats
     k = min(k, m)
 
-    # --- Step 4: students ---
+    #students
     quality = rng.normal(0, 1, size=n)
 
-    # --- Step 5: student preferences ---
+    #student preferences
     prestige = colleges["prestige"].to_numpy()
     z_prestige = (prestige - prestige.mean()) / (prestige.std() or 1)
     utility = (z_prestige[None, :]
@@ -49,7 +48,7 @@ def generate(colleges, k=7, ratio=1.1, fit=0.5, student_noise=0.5, college_noise
     # argsort descending, keep the top k column indices = ranked college list
     student_prefs = np.argsort(-utility, axis=1)[:, :k].tolist()
 
-    # --- Step 6: college preferences (only over their applicants) ---
+    #college preferences
     applicants = [[] for _ in range(m)]
     for s, prefs in enumerate(student_prefs):
         for c in prefs:

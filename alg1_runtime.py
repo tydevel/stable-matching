@@ -1,7 +1,7 @@
 """
 Algorithm 1 runtime experiment: does Stable Marriage grow like O(n^2)?
 
-Runs Cody's stableMarriage() on every uniform_n*_seed*.json file in data/generated/,
+RunsstableMarriage() on every uniform_n*_seed*.json file in data/generated/,
 times it (best of 3 runs), counts proposals, checks stability, and saves:
     results/alg1_runtime.csv
     results/alg1_runtime.png   (if matplotlib is installed)
@@ -16,12 +16,12 @@ import time
 
 import pandas as pd
 
-from stable_marriage import stableMarriage   # Cody's code, unchanged
+from stable_marriage import stableMarriage   
 
 
 def count_proposals(men_prefs, women_prefs):
     """Replays the same algorithm (same order as stableMarriage) and counts proposals.
-    Kept separate so Cody's function stays exactly as written and timing isn't affected."""
+    """
     w_rank = {w: {m: i for i, m in enumerate(p)} for w, p in women_prefs.items()}
     free_men = list(men_prefs)
     current = {}
@@ -41,7 +41,7 @@ def count_proposals(men_prefs, women_prefs):
 
 
 def count_blocking_pairs(men_prefs, women_prefs, matching):
-    """A pair (m, w) blocks if m prefers w to his wife AND w prefers m to her husband."""
+    """A pair (m, w) blocks if m prefers w to his wife and w prefers m to her husband."""
     wife = matching
     husband = {w: m for m, w in matching.items()}
     w_rank = {w: {m: i for i, m in enumerate(p)} for w, p in women_prefs.items()}

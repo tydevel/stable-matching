@@ -48,7 +48,7 @@ def collegeAdmissions(student_prefs, college_prefs, capacity):
             # Open seat: hold the student
             held.append(student)
         else:
-            # CHANGE 4: compare to the college's WORST held student (largest rank)
+            # CHANGE 4: compare to the college's worst held student (largest rank)
             worst = max(held, key=lambda s: college_ranking[college][s])
             if college_ranking[college][student] < college_ranking[college][worst]:
                 held.remove(worst)
